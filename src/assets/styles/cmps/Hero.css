@@ -1,10 +1,11 @@
 .hero.section {
-    padding-block: 1.25rem 4rem;
+    /* the logo starts below the menu */
+    padding-block: calc(var(--header-height) + .25rem) 4rem;
     background: radial-gradient(ellipse at 50% 0, var(--clr1-light), var(--clr1) 65%);
 
     & .hero-logo {
-        width: clamp(min(10rem, 40vh), min(24vw, 26vh), 17rem);
-        margin: 0 auto 1rem;
+        width: clamp(min(10rem, 40vh), min(24vw, 24vh), 17rem);
+        margin: 0 auto clamp(1.25rem, 4.5vh, 3rem);
     }
 
     & .hero-grid {
@@ -78,11 +79,6 @@
             background: var(--accent);
         }
     }
-}
-
-/* the logo starts below the menu */
-@media (max-width: 1000px) {
-    .hero.section { padding-block-start: 4.25rem; }
 }
 
 @media (max-width: 760px) {

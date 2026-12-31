@@ -1,6 +1,5 @@
 .strip {
     --strip-height: clamp(14rem, 34vh, 19rem);
-    --edge: max(1.25rem, (100vw - 70rem) / 2);
 
     & > ul {
         display: flex;
@@ -35,7 +34,9 @@
             transition: scale .8s var(--ease);
         }
 
-        & button:hover img { scale: 1.06; }
+        @media (hover: hover) {
+            & button:hover img { scale: 1.06; }
+        }
     }
 
     & .arrows {

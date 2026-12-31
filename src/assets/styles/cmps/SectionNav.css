@@ -7,10 +7,13 @@
 
     & a {
         padding-block: .6rem;
-        font-size: 1rem;
+        font-size: 1.125rem;
         font-weight: 600;
         text-decoration: none;
         transition: color .3s;
+
+        /* the strip would cut off an outer ring */
+        &:focus-visible { outline-offset: -3px; }
 
         &.active { color: var(--clr4); }
     }

@@ -18,7 +18,9 @@
         transition: scale .8s var(--ease);
     }
 
-    & button:hover img { scale: 1.05; }
+    @media (hover: hover) {
+        & button:hover img { scale: 1.05; }
+    }
 }
 
 .play {

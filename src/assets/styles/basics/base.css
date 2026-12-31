@@ -70,8 +70,11 @@ a { color: inherit; }
         transition: translate .7s var(--ease);
     }
 
-    &:hover { translate: 0 -3px; box-shadow: 0 1rem 2rem -.8rem var(--clr3); }
-    &:hover::after { translate: -110%; }
+    /* a touch screen would stay hovered after a tap */
+    @media (hover: hover) {
+        &:hover { translate: 0 -3px; box-shadow: 0 1rem 2rem -.8rem var(--clr3); }
+        &:hover::after { translate: -110%; }
+    }
 
     &.big { font-size: 1.2rem; padding: .85em 2.4em; }
     &.btn-outline { background: none; border-color: var(--clr5); }

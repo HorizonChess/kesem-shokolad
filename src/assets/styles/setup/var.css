@@ -8,6 +8,8 @@
     --white: #fffdf9;
 
     --accent: linear-gradient(60deg, var(--clr3), var(--clr4));
+    --edge: max(1.25rem, (100vw - 70rem) / 2); /* the page's side margins */
+    --header-height: 4rem;
     --leaf: 2.5rem .4rem; /* the logo's two-round, two-sharp corners */
     --ease: cubic-bezier(.22, 1, .36, 1);
     --shadow: 0 1.5rem 3rem -1.5rem rgb(42 22 16 / .45);

@@ -10,7 +10,7 @@
     & .slide { animation: pop-in .4s var(--ease); }
 
     & img {
-        max-height: 74vh;
+        max-height: 74dvh;
         margin-inline: auto;
         border-radius: 2.5rem .5rem;
     }
@@ -41,7 +41,7 @@
 }
 
 .lightbox.video-modal {
-    width: min(56rem, 94vw, calc(78vh * 16 / 9));
+    width: min(56rem, 94vw, calc(78dvh * 16 / 9));
 
     & iframe {
         display: block;

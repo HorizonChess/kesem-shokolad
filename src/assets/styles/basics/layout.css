@@ -1,8 +1,8 @@
 .section {
     position: relative;
-    padding: clamp(3.5rem, 7vw, 5.5rem) max(1.25rem, (100% - 70rem) / 2);
+    padding: clamp(3.5rem, 7vw, 5.5rem) var(--edge);
     text-align: center;
-    scroll-margin-block-start: 3.9rem;
+    scroll-margin-block-start: calc(var(--header-height) - .1rem);
 
     &.dark { background: var(--clr1); color: var(--clr2); }
     &.white { background: var(--white); color: var(--clr1); }

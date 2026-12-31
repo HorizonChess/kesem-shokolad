@@ -7,9 +7,13 @@
     display: flex;
     align-items: center;
 
-    height: 4rem;
-    padding-inline: max(1rem, (100% - 70rem) / 2);
+    height: var(--header-height);
+    padding-inline: var(--edge);
     color: var(--clr2);
+
+    /* the hero's own gradient, so the menu blends in at the top yet always hides
+       what scrolls behind it */
+    background: radial-gradient(ellipse 70.7% 80rem at 50% 0, var(--clr1-light), var(--clr1) 65%);
 
     &::before {
         content: '';
@@ -44,12 +48,6 @@
 }
 
 .buy-bar { display: none; }
-
-/* The hero's own gradient, so the menu blends in at the top yet always hides what
-   scrolls behind it. Wide screens have the logo beside the links and don't need it. */
-@media (max-width: 1000px) {
-    .app-header { background: radial-gradient(ellipse 70.7% 80rem at 50% 0, var(--clr1-light), var(--clr1) 65%); }
-}
 
 @media (max-width: 760px) {
     .app-header {
