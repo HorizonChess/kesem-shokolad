@@ -1,0 +1,25 @@
+@import './setup/var.css';
+@import './setup/typography.css';
+
+@import './basics/base.css';
+@import './basics/layout.css';
+
+@import './cmps/FairyLogo.css';
+@import './cmps/AppHeader.css';
+@import './cmps/AppFooter.css';
+@import './cmps/Hero.css';
+@import './cmps/Slideshow.css';
+@import './cmps/VideoPlayer.css';
+@import './cmps/Intro.css';
+@import './cmps/Countdown.css';
+@import './cmps/Bonus.css';
+@import './cmps/PriceCta.css';
+@import './cmps/Testimonials.css';
+@import './cmps/Gallery.css';
+@import './cmps/Lightbox.css';
+@import './cmps/Lessons.css';
+@import './cmps/Story.css';
+@import './cmps/Bundle.css';
+@import './cmps/About.css';
+@import './cmps/BuyModal.css';
+@import './cmps/ThankYouPage.css';

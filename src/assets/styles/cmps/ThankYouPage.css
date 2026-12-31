@@ -1,0 +1,31 @@
+.thank-you-page {
+    & .home-link {
+        display: block;
+        width: 13rem;
+        margin: -3rem auto 1rem;
+    }
+
+    & h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+    & .video-player { max-width: 48rem; margin: 2rem auto 0; }
+    & h3 { margin-block-start: 3rem; }
+
+    & .channels {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+        gap: 1.25rem;
+
+        & li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.25rem;
+            border-radius: var(--leaf);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        & span { font-size: 2.2rem; }
+        & p { flex: 1; font-size: 1rem; }
+        & h4 { margin-block: .5rem; font-size: 1.25rem; }
+    }
+}

@@ -1,0 +1,14 @@
+:root {
+    --clr1: #2a1610; /* dark chocolate */
+    --clr1-light: #45261b;
+    --clr2: #f8f1e7; /* cream */
+    --clr3: #ff6b81; /* logo pink */
+    --clr4: #ffc97a; /* logo gold */
+    --clr5: #8f5f4a; /* milk chocolate */
+    --white: #fffdf9;
+
+    --accent: linear-gradient(60deg, var(--clr3), var(--clr4));
+    --leaf: 2.5rem .4rem; /* the logo's two-round, two-sharp corners */
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --shadow: 0 1.5rem 3rem -1.5rem rgb(42 22 16 / .45);
+}

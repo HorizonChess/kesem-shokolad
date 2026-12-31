@@ -1,0 +1,37 @@
+.buy-modal {
+    width: min(34rem, 94vw);
+    max-height: 92dvh;
+    padding: 0;
+    border: none;
+    border-radius: 3rem .6rem;
+    background: var(--clr2);
+    color: var(--clr1);
+    text-align: center;
+
+    &::backdrop {
+        background: rgb(20 9 5 / .75);
+        backdrop-filter: blur(6px);
+    }
+
+    &[open] { animation: pop-in .5s var(--ease); }
+
+    & .content { padding: 2.5rem 1.75rem 1.75rem; }
+
+    & .close {
+        position: absolute;
+        inset-block-start: .8rem;
+        inset-inline-end: 1.2rem;
+        font-size: 1.3rem;
+    }
+
+    & h2 { font-size: 1.8rem; }
+    & .subtitle { font-weight: 600; }
+    & img { width: 15rem; margin: 0 auto 1rem; border-radius: 1rem; }
+    & ul { margin-block-end: 1.5rem; font-size: 1rem; }
+
+    & .actions {
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+    }
+}

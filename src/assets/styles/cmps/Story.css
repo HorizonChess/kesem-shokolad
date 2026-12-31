@@ -1,0 +1,21 @@
+.story {
+    & .prose { margin-block-end: 3.5rem; }
+
+    & .highlights {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .75rem;
+
+        & li {
+            padding: .6rem 1.4rem;
+            border-radius: 1.5rem .3rem;
+            background: var(--white);
+            font-weight: 600;
+            box-shadow: 0 .5rem 1.5rem -1rem rgb(42 22 16 / .5);
+            transition: translate .35s var(--ease), background-color .35s;
+
+            &:hover { translate: 0 -.25rem; background: var(--clr4); }
+        }
+    }
+}

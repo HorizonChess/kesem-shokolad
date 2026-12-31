@@ -1,0 +1,17 @@
+.about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    align-items: center;
+    gap: 3rem;
+
+    & .portrait img {
+        width: min(22rem, 100%);
+        aspect-ratio: 3 / 4;
+        margin-inline: auto;
+        object-fit: cover;
+        border-radius: 11rem 11rem 1rem 1rem;
+        box-shadow: var(--shadow);
+    }
+
+    & .prose { text-align: start; }
+}

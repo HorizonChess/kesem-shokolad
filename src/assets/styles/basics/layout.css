@@ -1,0 +1,56 @@
+.section {
+    position: relative;
+    padding: clamp(4rem, 9vw, 7.5rem) max(1.25rem, (100% - 70rem) / 2);
+    text-align: center;
+
+    &.dark { background: var(--clr1); color: var(--clr2); }
+    &.cream { background: var(--clr2); color: var(--clr1); }
+
+    & > .drip {
+        position: absolute;
+        inset-block-start: -1px;
+        inset-inline: 0;
+        width: 100%;
+        height: clamp(2.5rem, 7vw, 6rem);
+        fill: var(--clr1);
+        transform-origin: top;
+        pointer-events: none;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    .section > .drip {
+        animation: drip linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+    }
+}
+
+@keyframes drip {
+    from { transform: scaleY(.25); }
+    to { transform: scaleY(1.15); }
+}
+
+.prose {
+    max-width: 44rem;
+    margin-inline: auto;
+}
+
+.reveal {
+    opacity: 0;
+    translate: 0 2.5rem;
+    transition: opacity .9s var(--ease), translate .9s var(--ease);
+
+    &.shown { opacity: 1; translate: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal { opacity: 1; translate: none; }
+}

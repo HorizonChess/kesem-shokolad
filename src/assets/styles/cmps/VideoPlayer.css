@@ -1,0 +1,51 @@
+.video-player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    border-radius: var(--leaf);
+    background: var(--clr1-light);
+    box-shadow: var(--shadow);
+
+    & iframe, & button, & img {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    & img {
+        object-fit: cover;
+        transition: scale .8s var(--ease);
+    }
+
+    & button:hover img { scale: 1.05; }
+
+    & .play {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 4.5rem;
+        height: 4.5rem;
+
+        border-radius: 50%;
+        background: var(--accent);
+        animation: play-pulse 2.4s ease-out infinite;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: 1.4rem;
+            height: 1.6rem;
+            translate: .15rem;
+            background: var(--clr1);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+    }
+}
+
+@keyframes play-pulse {
+    from { box-shadow: 0 0 0 0 rgb(255 107 129 / .6); }
+    to { box-shadow: 0 0 0 1.5rem rgb(255 107 129 / 0); }
+}

@@ -1,0 +1,46 @@
+.hero.section {
+    padding-block-start: 1.5rem;
+    background: radial-gradient(ellipse at 50% 0, var(--clr1-light), var(--clr1) 65%);
+
+    & .hero-logo {
+        width: clamp(13rem, min(24vw, 32vh), 19rem);
+        margin: 0 auto 1rem;
+    }
+
+    & .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+        align-items: center;
+        gap: 2.5rem;
+
+        text-align: start;
+    }
+
+    & h1 {
+        background: var(--accent);
+        background-clip: text;
+        color: transparent;
+    }
+
+    & .lead { font-size: 1.35rem; font-weight: 600; }
+
+    & ul { margin-block-end: 2rem; }
+
+    & li {
+        position: relative;
+        padding-inline-start: 1.6rem;
+        margin-block-end: .5rem;
+        opacity: .85;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 0;
+            inset-block-start: .5em;
+            width: .7rem;
+            aspect-ratio: 1;
+            border-radius: 0 50%;
+            background: var(--accent);
+        }
+    }
+}

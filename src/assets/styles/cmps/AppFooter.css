@@ -1,0 +1,13 @@
+.app-footer {
+    padding-block: 3.5rem;
+    border-block-start: 1px solid var(--clr1-light);
+
+    & p { margin-block-end: .2em; }
+
+    & a {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 2rem;
+        text-decoration: none;
+        color: var(--clr4);
+    }
+}

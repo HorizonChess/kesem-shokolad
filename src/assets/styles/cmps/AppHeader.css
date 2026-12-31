@@ -1,0 +1,21 @@
+.app-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: .5rem max(1rem, (100% - 70rem) / 2);
+    background: rgb(42 22 16 / .82);
+    backdrop-filter: blur(14px);
+
+    translate: 0 -100%;
+    transition: translate .5s var(--ease);
+
+    &.shown { translate: none; }
+    & .home { width: 4.25rem; }
+    & .btn { font-size: 1rem; }
+}

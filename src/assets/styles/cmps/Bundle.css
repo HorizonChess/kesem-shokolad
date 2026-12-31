@@ -1,0 +1,20 @@
+.bundle {
+    & ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+        gap: 1.25rem;
+        margin-block-start: 2rem;
+        text-align: start;
+    }
+
+    & li .reveal {
+        height: 100%;
+        padding: 2rem 1.5rem;
+        border: 1px solid var(--clr5);
+        border-radius: var(--leaf);
+        background: var(--clr1-light);
+    }
+
+    & h3 { color: var(--clr4); }
+    & p { margin: 0; font-size: 1rem; }
+}

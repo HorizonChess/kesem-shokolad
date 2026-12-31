@@ -1,0 +1,35 @@
+.lightbox {
+    max-width: min(56rem, 94vw);
+    padding: 0;
+    border: none;
+    background: none;
+    overflow: visible;
+
+    &::backdrop { background: rgb(20 9 5 / .92); }
+
+    & img {
+        max-height: 80vh;
+        margin-inline: auto;
+        border-radius: 1rem;
+        animation: pop-in .5s var(--ease);
+    }
+
+    & .controls {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-block-start: 1rem;
+
+        & button {
+            width: 3rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--clr2);
+            color: var(--clr1);
+        }
+    }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; scale: .92; }
+}
