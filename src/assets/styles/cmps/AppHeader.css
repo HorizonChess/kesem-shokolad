@@ -10,8 +10,8 @@
     height: 4rem;
     padding-inline: max(1rem, (100% - 70rem) / 2);
     color: var(--clr2);
-    transition: background-color .4s;
 
+    /* no fade: the page would show through the menu until it ended */
     &.solid { background: var(--clr1); }
 
     & .home {
