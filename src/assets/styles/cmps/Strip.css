@@ -50,8 +50,29 @@
             border-radius: 50%;
             transition: opacity .3s, background-color .3s, color .3s;
 
-            &:hover:enabled { background: var(--clr4); color: var(--clr1); }
+            /* touch screens would keep the hover color after a tap */
+            @media (hover: hover) {
+                &:hover:enabled { background: var(--clr4); color: var(--clr1); }
+            }
+
             &:disabled { opacity: .25; cursor: default; }
         }
+    }
+}
+
+/* phones: one slide at a time, centered, with a peek of its neighbours.
+   --first and --last are the widths of the end slides, so those center too */
+@media (max-width: 760px) and (orientation: portrait) {
+    .strip {
+        --strip-height: calc(var(--first) / (var(--ratio)));
+
+        & > ul {
+            gap: .75rem;
+            padding-inline: calc((100vw - var(--first)) / 2) calc((100vw - var(--last)) / 2);
+            scroll-padding-inline: 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        & li { scroll-snap-align: center; }
     }
 }

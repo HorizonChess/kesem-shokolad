@@ -1,5 +1,7 @@
 .testimonials .strip {
     --ratio: 1;
+    --first: 74vw;
+    --last: calc(74vw * .7);
 
     & .chat { --ratio: 7 / 10; }
 }

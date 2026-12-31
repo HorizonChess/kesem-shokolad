@@ -1,4 +1,8 @@
-.make .strip { --ratio: 16 / 9; }
+.make .strip {
+    --ratio: 4 / 3;
+    --first: 82vw;
+    --last: 82vw;
+}
 
 .make .pills {
     display: flex;
