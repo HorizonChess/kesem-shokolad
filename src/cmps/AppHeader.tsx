@@ -1,25 +1,24 @@
 import { useActiveSection } from '../customHooks/useActiveSection'
-import { hero, navItems, prices } from '../data/content'
+import { useHeaderState } from '../customHooks/useHeaderState'
+import { hero, prices } from '../data/content'
 import { FairyLogo } from './FairyLogo'
+import { SectionNav } from './SectionNav'
 
 export function AppHeader({ onBuy }: { onBuy: () => void }) {
     const activeId = useActiveSection()
-    const isPastHero = activeId !== '' && activeId !== 'top'
+    const { isScrolled, isCtaGone } = useHeaderState()
+    const isBarShown = isCtaGone && activeId !== 'price'
 
     return (
         <>
-            <header className={`app-header ${isPastHero ? 'solid' : ''}`}>
-                <a href="#top" className="home" aria-label="לראש העמוד" inert={!isPastHero}><FairyLogo /></a>
-                <nav aria-label="ניווט בעמוד">
-                    {navItems.map(({ id, label }) => (
-                        <a key={id} href={`#${id}`} className={id === activeId ? 'active' : ''}>{label}</a>
-                    ))}
-                </nav>
-                <button className="btn" onClick={onBuy} inert={!isPastHero}>{hero.cta}</button>
+            <header className={`app-header ${isScrolled ? 'solid' : ''} ${isCtaGone ? 'full' : ''}`}>
+                <a href="#top" className="home" aria-label="לראש העמוד" inert={!isCtaGone}><FairyLogo /></a>
+                <SectionNav activeId={activeId} />
+                <button className="btn" onClick={onBuy} inert={!isCtaGone}>{hero.cta}</button>
             </header>
 
             {/* phones only; steps aside where the offer has its own button */}
-            <div className={`buy-bar ${isPastHero && activeId !== 'price' ? 'shown' : ''}`} inert={!isPastHero || activeId === 'price'}>
+            <div className={`buy-bar ${isBarShown ? 'shown' : ''}`} inert={!isBarShown}>
                 <strong>{prices.course} ₪</strong>
                 <button className="btn" onClick={onBuy}>{hero.cta}</button>
             </div>

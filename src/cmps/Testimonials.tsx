@@ -32,7 +32,9 @@ export function Testimonials({ onPlay }: { onPlay: (youtubeId: string) => void }
                     ))}
                 </Strip>
             </Reveal>
-            <Lightbox images={chats} activeIdx={chatIdx} setActiveIdx={setChatIdx} />
+            <Lightbox activeIdx={chatIdx} setActiveIdx={setChatIdx} slides={chats.map(name => (
+                <img className="chat-full" src={img(name)} alt="המלצה בהודעת וואטסאפ" />
+            ))} />
         </section>
     )
 }

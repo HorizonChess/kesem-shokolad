@@ -1,9 +1,12 @@
+:root { --chat-corners: 23% / 16%; } /* trims the colored corners in the screenshots */
+
 .testimonials .strip {
     --ratio: 1;
     --first: 74vw;
     --last: calc(74vw * .7);
 
     & .chat { --ratio: 7 / 10; }
+    & .chat button { border-radius: var(--chat-corners); }
 }
 
 .testimonials .play {
@@ -12,4 +15,10 @@
     margin: 0;
     scale: .75;
     transform-origin: 100% 0;
+}
+
+.lightbox .chat-full {
+    width: auto;
+    height: min(74dvh, 125vw);
+    border-radius: var(--chat-corners);
 }

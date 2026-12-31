@@ -31,7 +31,7 @@ export function Make() {
                     ))}
                 </Strip>
             </Reveal>
-            <Lightbox images={images} activeIdx={activeIdx} setActiveIdx={setActiveIdx} />
+            <Lightbox slides={images.map(name => <img src={img(name)} alt="" />)} activeIdx={activeIdx} setActiveIdx={setActiveIdx} />
         </section>
     )
 }

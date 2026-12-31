@@ -1,0 +1,43 @@
+.section-nav {
+    position: relative;
+    display: flex;
+    gap: clamp(.8rem, 2vw, 1.75rem);
+    overflow-x: auto;
+    white-space: nowrap;
+
+    & a {
+        padding-block: .6rem;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color .3s;
+
+        &.active { color: var(--clr4); }
+    }
+
+    /* 100px wide and scaled to the link, so the slide runs on the graphics card */
+    & .line {
+        position: absolute;
+        inset-block-end: .35rem;
+        left: 0;
+        width: 100px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: 0 50%;
+        transform: translateX(var(--x, 0)) scaleX(calc(var(--width, 0) / 100));
+        opacity: 0;
+        transition: transform .45s var(--ease), opacity .3s;
+
+        &.shown { opacity: 1; }
+    }
+}
+
+@media (max-width: 760px) {
+    .section-nav {
+        flex: 1;
+        justify-content: space-between;
+        gap: .4rem;
+
+        & a { font-size: clamp(.78rem, 3.7vw, 1rem); }
+    }
+}

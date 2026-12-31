@@ -15,9 +15,7 @@ export function VideoModal({ youtubeId, onClose }: { youtubeId: string | null, o
                 src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
                 title="סרטון"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />}
-            <div className="controls">
-                <button onClick={onClose} aria-label="סגירה">✕</button>
-            </div>
+            <button className="close" onClick={onClose} aria-label="סגירה">✕</button>
         </dialog>
     )
 }

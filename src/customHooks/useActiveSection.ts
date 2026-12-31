@@ -1,24 +1,27 @@
 import { useEffect, useState } from 'react'
 
-import { navItems } from '../data/content'
-
-const TRACKED_IDS = ['top', ...navItems.map(item => item.id)]
-
-// The menu section crossing the middle of the screen. A section without a menu
-// link counts as part of the one before it, so the menu always marks a place.
+// Every section owns the range between its top and its bottom. The active one is
+// the section whose range fills most of the screen, so there is always exactly one.
 export function useActiveSection() {
     const [activeId, setActiveId] = useState('')
 
     useEffect(() => {
-        const observer = new IntersectionObserver(entries => {
-            const entry = entries.find(entry => entry.isIntersecting)
-            if (!entry) return
-            let section: Element | null = entry.target
-            while (section && !TRACKED_IDS.includes(section.id)) section = section.previousElementSibling
-            if (section) setActiveId(section.id)
-        }, { rootMargin: '-45% 0px -54% 0px' })
-        document.querySelectorAll('.home-page > .section').forEach(section => observer.observe(section))
-        return () => observer.disconnect()
+        const sections = [...document.querySelectorAll('.home-page > .section')]
+
+        function onMeasure() {
+            const visible = sections.map(section => {
+                const { top, bottom } = section.getBoundingClientRect()
+                return Math.min(bottom, window.innerHeight) - Math.max(top, 0)
+            })
+            setActiveId(sections[visible.indexOf(Math.max(...visible))].id)
+        }
+        onMeasure()
+        window.addEventListener('scroll', onMeasure, { passive: true })
+        window.addEventListener('resize', onMeasure)
+        return () => {
+            window.removeEventListener('scroll', onMeasure)
+            window.removeEventListener('resize', onMeasure)
+        }
     }, [])
 
     return activeId

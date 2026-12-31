@@ -22,10 +22,12 @@ export const videos = {
     thankYou: '-xL4cTk6yQY',
 }
 
-// The menu. Each id is a section on the home page, in page order.
+// The menu. Each id is a section on the home page, in page order. Keep a link for
+// every section, so the line under the menu always moves on with the page.
 export const navItems = [
     { id: 'make', label: 'מה מכינים' },
     { id: 'reviews', label: 'המלצות' },
+    { id: 'fit', label: 'למי זה' },
     { id: 'tal', label: 'מי אני' },
     { id: 'price', label: 'מחיר' },
     { id: 'faq', label: 'שאלות' },

@@ -7,26 +7,36 @@
 
     &::backdrop { background: rgb(20 9 5 / .92); }
 
+    & .slide { animation: pop-in .4s var(--ease); }
+
     & img {
-        max-height: 80vh;
+        max-height: 74vh;
         margin-inline: auto;
-        border-radius: 1rem;
-        animation: pop-in .5s var(--ease);
+        border-radius: 2.5rem .5rem;
     }
 
     & .controls {
         display: flex;
         justify-content: center;
-        gap: 1.5rem;
-        margin-block-start: 1rem;
+        align-items: center;
+        gap: 1.25rem;
+        margin-block-start: 1.25rem;
+        color: var(--clr2);
+    }
 
-        & button {
-            width: 3rem;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: var(--clr2);
-            color: var(--clr1);
-        }
+    & .controls button, & .close {
+        width: 2.9rem;
+        aspect-ratio: 1;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        color: var(--clr2);
+    }
+
+    & .close {
+        position: fixed;
+        inset-block-start: 1rem;
+        inset-inline-end: 1rem;
+        background: rgb(20 9 5 / .6);
     }
 }
 
