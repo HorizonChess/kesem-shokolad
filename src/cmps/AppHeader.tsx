@@ -1,26 +1,28 @@
-import { useEffect, useState } from 'react'
-
-import { hero } from '../data/content'
+import { useActiveSection } from '../customHooks/useActiveSection'
+import { hero, navItems, prices } from '../data/content'
 import { FairyLogo } from './FairyLogo'
 
 export function AppHeader({ onBuy }: { onBuy: () => void }) {
-    const [isShown, setIsShown] = useState(false)
-
-    useEffect(() => {
-        function onScroll() {
-            setIsShown(window.scrollY > window.innerHeight * .7)
-        }
-        onScroll()
-        window.addEventListener('scroll', onScroll, { passive: true })
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [])
+    const activeId = useActiveSection()
+    const isPastHero = activeId !== '' && activeId !== 'top'
 
     return (
-        <header className={`app-header ${isShown ? 'shown' : ''}`} inert={!isShown}>
-            <button className="home" aria-label="לראש העמוד" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                <FairyLogo />
-            </button>
-            <button className="btn" onClick={onBuy}>{hero.cta}</button>
-        </header>
+        <>
+            <header className={`app-header ${isPastHero ? 'solid' : ''}`}>
+                <a href="#top" className="home" aria-label="לראש העמוד" inert={!isPastHero}><FairyLogo /></a>
+                <nav aria-label="ניווט בעמוד">
+                    {navItems.map(({ id, label }) => (
+                        <a key={id} href={`#${id}`} className={id === activeId ? 'active' : ''}>{label}</a>
+                    ))}
+                </nav>
+                <button className="btn" onClick={onBuy} inert={!isPastHero}>{hero.cta}</button>
+            </header>
+
+            {/* phones only; steps aside where the offer has its own button */}
+            <div className={`buy-bar ${isPastHero && activeId !== 'price' ? 'shown' : ''}`} inert={!isPastHero || activeId === 'price'}>
+                <strong>{prices.course} ₪</strong>
+                <button className="btn" onClick={onBuy}>{hero.cta}</button>
+            </div>
+        </>
     )
 }

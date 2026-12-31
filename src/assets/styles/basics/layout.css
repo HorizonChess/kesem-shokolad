@@ -1,10 +1,15 @@
 .section {
     position: relative;
-    padding: clamp(4rem, 9vw, 7.5rem) max(1.25rem, (100% - 70rem) / 2);
+    padding: clamp(3.5rem, 7vw, 5.5rem) max(1.25rem, (100% - 70rem) / 2);
     text-align: center;
+    scroll-margin-block-start: 3.9rem;
 
     &.dark { background: var(--clr1); color: var(--clr2); }
+    &.white { background: var(--white); color: var(--clr1); }
     &.cream { background: var(--clr2); color: var(--clr1); }
+
+    /* room for the chocolate at its longest */
+    &:has(> .drip) { padding-block-start: clamp(5rem, 10vw, 8rem); scroll-margin-block-start: 3rem; }
 
     & > .drip {
         position: absolute;
@@ -29,11 +34,6 @@
 @keyframes drip {
     from { transform: scaleY(.25); }
     to { transform: scaleY(1.15); }
-}
-
-.prose {
-    max-width: 44rem;
-    margin-inline: auto;
 }
 
 .reveal {

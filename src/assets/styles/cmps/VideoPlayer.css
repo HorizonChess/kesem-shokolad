@@ -19,29 +19,29 @@
     }
 
     & button:hover img { scale: 1.05; }
+}
 
-    & .play {
+.play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4.5rem;
+    height: 4.5rem;
+
+    border-radius: 50%;
+    background: var(--accent);
+    animation: play-pulse 2.4s ease-out infinite;
+
+    &::after {
+        content: '';
         position: absolute;
         inset: 0;
         margin: auto;
-        width: 4.5rem;
-        height: 4.5rem;
-
-        border-radius: 50%;
-        background: var(--accent);
-        animation: play-pulse 2.4s ease-out infinite;
-
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            margin: auto;
-            width: 1.4rem;
-            height: 1.6rem;
-            translate: .15rem;
-            background: var(--clr1);
-            clip-path: polygon(0 0, 100% 50%, 0 100%);
-        }
+        width: 1.4rem;
+        height: 1.6rem;
+        translate: .15rem;
+        background: var(--clr1);
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
     }
 }
 

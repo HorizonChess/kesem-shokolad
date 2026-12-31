@@ -5,17 +5,84 @@
     z-index: 5;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
 
-    padding: .5rem max(1rem, (100% - 70rem) / 2);
-    background: rgb(42 22 16 / .82);
-    backdrop-filter: blur(14px);
+    height: 4rem;
+    padding-inline: max(1rem, (100% - 70rem) / 2);
+    color: var(--clr2);
+    transition: background-color .4s;
 
-    translate: 0 -100%;
-    transition: translate .5s var(--ease);
+    &.solid { background: var(--clr1); }
 
-    &.shown { translate: none; }
-    & .home { width: 4.25rem; }
-    & .btn { font-size: 1rem; }
+    & .home {
+        flex-shrink: 0;
+        width: 0;
+        opacity: 0;
+        transition: width .5s var(--ease), opacity .4s, margin .5s var(--ease);
+    }
+
+    &.solid .home { width: 3.25rem; margin-inline-end: 1rem; opacity: 1; }
+
+    & nav {
+        display: flex;
+        gap: clamp(.8rem, 2vw, 1.75rem);
+        overflow-x: auto;
+        white-space: nowrap;
+
+        & a {
+            padding-block: .6rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: var(--accent) no-repeat 100% 85% / 0 2px;
+            transition: background-size .4s var(--ease);
+
+            &:hover, &.active { background-size: 100% 2px; }
+        }
+    }
+
+    & .btn {
+        margin-inline-start: auto;
+        padding-block: .4em;
+        font-size: 1rem;
+        opacity: 0;
+        transition: opacity .4s;
+    }
+
+    &.solid .btn { opacity: 1; }
+}
+
+.buy-bar { display: none; }
+
+@media (max-width: 760px) {
+    .app-header {
+        & nav { flex: 1; justify-content: space-between; gap: .75rem; }
+        & .btn { display: none; }
+    }
+
+    .buy-bar {
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 5;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+
+        padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom));
+        background: var(--clr1);
+        color: var(--clr4);
+
+        translate: 0 100%;
+        transition: translate .5s var(--ease);
+
+        &.shown { translate: none; }
+        & strong { font-size: 1.35rem; white-space: nowrap; }
+        & .btn { padding: .55em 1.4em; font-size: 1rem; }
+    }
+
+    /* room for the bar at the very end of the page */
+    .app-footer.section { padding-block-end: 6.5rem; }
 }

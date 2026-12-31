@@ -1,18 +1,24 @@
-import { about } from '../data/content'
+import { about, hero, videos } from '../data/content'
 import { img } from '../data/img'
-import { Drip } from './Drip'
+import { Expander } from './Expander'
 import { Reveal } from './Reveal'
+import { VideoPlayer } from './VideoPlayer'
 
-export function About() {
+export function About({ onPlay }: { onPlay: () => void }) {
     return (
-        <section className="about section cream">
-            <Drip />
-            <Reveal className="portrait">
-                <img src={img('misc-80')} alt="טל אליעד" loading="lazy" />
+        <section id="tal" className="about section white">
+            <Reveal>
+                <VideoPlayer youtubeId={videos.intro} title={`${hero.videoCta}: ${about.name}`} onPlay={onPlay} />
             </Reveal>
-            <Reveal className="prose">
-                <h2>{about.title}</h2>
+            <Reveal className="about-text">
+                <header>
+                    <img src={img('misc-80')} alt={about.name} loading="lazy" />
+                    <h2>{about.title}</h2>
+                </header>
                 {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <Expander title={about.moreLabel}>
+                    {about.more.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </Expander>
             </Reveal>
         </section>
     )

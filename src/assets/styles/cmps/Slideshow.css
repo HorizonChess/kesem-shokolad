@@ -1,11 +1,11 @@
 .slideshow {
     position: relative;
-    aspect-ratio: 4 / 5;
-    max-height: max(24rem, min(36rem, 62vh));
+    min-height: 24rem;
+    height: 100%;
     width: 100%;
     overflow: hidden;
 
-    border-radius: 12rem 1rem;
+    border-radius: 10rem 1rem;
     box-shadow: var(--shadow);
 
     & img {

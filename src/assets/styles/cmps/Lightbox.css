@@ -30,6 +30,19 @@
     }
 }
 
+.lightbox.video-modal {
+    width: min(56rem, 94vw, calc(78vh * 16 / 9));
+
+    & iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+        border-radius: 1rem;
+        background: var(--clr1);
+    }
+}
+
 @keyframes pop-in {
     from { opacity: 0; scale: .92; }
 }

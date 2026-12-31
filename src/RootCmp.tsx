@@ -12,7 +12,10 @@ export function RootCmp() {
     const { pathname } = useLocation()
 
     useEffect(() => {
-        window.scrollTo(0, 0)
+        // a shared link such as /#price should open on that section
+        const section = document.getElementById(window.location.hash.slice(1))
+        if (section) section.scrollIntoView()
+        else window.scrollTo(0, 0)
     }, [pathname])
 
     function onBuy() {

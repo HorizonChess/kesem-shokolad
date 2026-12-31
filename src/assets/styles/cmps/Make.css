@@ -1,0 +1,17 @@
+.make .strip { --ratio: 16 / 9; }
+
+.make .pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem;
+    margin-block-end: 1.75rem;
+
+    & li {
+        padding: .3rem .9rem;
+        font-size: 1.05rem;
+        border-radius: 1.25rem .3rem;
+        background: var(--white);
+        font-weight: 600;
+    }
+}

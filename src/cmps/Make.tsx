@@ -1,19 +1,27 @@
 import { useState } from 'react'
 
-import { gallery } from '../data/content'
+import { make } from '../data/content'
 import { img } from '../data/img'
+import { Drip } from './Drip'
 import { Lightbox } from './Lightbox'
 import { Reveal } from './Reveal'
+import { Strip } from './Strip'
 
-export function Gallery() {
+export function Make() {
     const [activeIdx, setActiveIdx] = useState<number | null>(null)
-    const images = gallery.images.map(id => `gallery-${id}`)
+    const images = make.images.map(id => `gallery-${id}`)
 
     return (
-        <section className="gallery section dark">
-            <Reveal><h2>{gallery.title}</h2></Reveal>
+        <section id="make" className="make section cream">
+            <Drip />
             <Reveal>
-                <ul>
+                <h2>{make.title}</h2>
+                <ul className="pills">
+                    {make.items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+            </Reveal>
+            <Reveal>
+                <Strip label="תמונות מהקורס">
                     {images.map((name, idx) => (
                         <li key={name}>
                             <button onClick={() => setActiveIdx(idx)} aria-label={`הגדלת תמונה ${idx + 1}`}>
@@ -21,7 +29,7 @@ export function Gallery() {
                             </button>
                         </li>
                     ))}
-                </ul>
+                </Strip>
             </Reveal>
             <Lightbox images={images} activeIdx={activeIdx} setActiveIdx={setActiveIdx} />
         </section>

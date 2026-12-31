@@ -1,0 +1,43 @@
+.offer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    align-items: start;
+    gap: 2.5rem 3.5rem;
+    background-image: radial-gradient(ellipse at 50% 120%, var(--clr5), transparent 70%);
+
+    & .card {
+        padding: 2.25rem 1.25rem;
+        border-radius: 4rem .6rem;
+        background: var(--clr2);
+        color: var(--clr1);
+    }
+
+    & .card h2 { margin: 0; }
+
+    & .price {
+        margin-block-end: .75rem;
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: clamp(4rem, 9vw, 6rem);
+        line-height: 1.1;
+
+        & span { font-size: .3em; }
+    }
+
+    & h3 { text-align: start; }
+
+    & .bonus {
+        margin-block-start: 1.25rem;
+        padding-inline: 1.25rem;
+        border: 1px solid var(--clr4);
+        border-radius: 1.75rem .4rem;
+
+        & .expander { border: none; }
+        & summary { color: var(--clr4); }
+
+        & li {
+            margin-block-end: .5rem;
+            padding-inline-start: 1rem;
+            border-inline-start: 2px solid var(--clr4);
+        }
+    }
+}

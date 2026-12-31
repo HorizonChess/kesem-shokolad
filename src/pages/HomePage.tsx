@@ -1,28 +1,30 @@
-import { About } from '../cmps/About'
-import { Bonus } from '../cmps/Bonus'
-import { Bundle } from '../cmps/Bundle'
-import { Gallery } from '../cmps/Gallery'
-import { Hero } from '../cmps/Hero'
-import { Intro } from '../cmps/Intro'
-import { Lessons } from '../cmps/Lessons'
-import { PriceCta } from '../cmps/PriceCta'
-import { Story } from '../cmps/Story'
-import { Testimonials } from '../cmps/Testimonials'
+import { useState } from 'react'
 
+import { About } from '../cmps/About'
+import { Faq } from '../cmps/Faq'
+import { Fit } from '../cmps/Fit'
+import { Hero } from '../cmps/Hero'
+import { Make } from '../cmps/Make'
+import { Offer } from '../cmps/Offer'
+import { Testimonials } from '../cmps/Testimonials'
+import { VideoModal } from '../cmps/VideoModal'
+import { videos } from '../data/content'
+
+// The order follows a buyer's questions: what is it, do I want it, does it work,
+// is it for me, who teaches, what do I get, what is still stopping me
 export function HomePage({ onBuy }: { onBuy: () => void }) {
+    const [playingId, setPlayingId] = useState<string | null>(null)
+
     return (
         <div className="home-page">
-            <Hero onBuy={onBuy} />
-            <Intro />
-            <Bonus onBuy={onBuy} />
-            <Testimonials />
-            <Gallery />
-            <Lessons />
-            <PriceCta onBuy={onBuy} />
-            <Story />
-            <Bundle />
-            <About />
-            <PriceCta onBuy={onBuy} />
+            <Hero onBuy={onBuy} onPlay={() => setPlayingId(videos.intro)} />
+            <Make />
+            <Testimonials onPlay={setPlayingId} />
+            <Fit />
+            <About onPlay={() => setPlayingId(videos.intro)} />
+            <Offer onBuy={onBuy} />
+            <Faq />
+            <VideoModal youtubeId={playingId} onClose={() => setPlayingId(null)} />
         </div>
     )
 }

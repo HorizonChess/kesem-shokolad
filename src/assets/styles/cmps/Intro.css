@@ -1,4 +1,0 @@
-.intro {
-    & p { max-width: 42rem; margin-inline: auto; }
-    & .video-player { max-width: 52rem; margin: 2.5rem auto 0; }
-}

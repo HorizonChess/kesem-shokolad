@@ -1,22 +1,26 @@
-import { hero } from '../data/content'
+import { hero, prices } from '../data/content'
 import { FairyLogo } from './FairyLogo'
 import { Slideshow } from './Slideshow'
 
-export function Hero({ onBuy }: { onBuy: () => void }) {
+export function Hero({ onBuy, onPlay }: { onBuy: () => void, onPlay: () => void }) {
     return (
-        <section className="hero section dark">
+        <section id="top" className="hero section dark">
             <div className="hero-logo"><FairyLogo isAnimated /></div>
 
             <div className="hero-grid">
                 <div className="hero-text">
                     <h1>{hero.title}</h1>
                     <p className="lead">{hero.lead}</p>
-                    <ul>
-                        {hero.questions.map(question => <li key={question}>{question}</li>)}
-                    </ul>
-                    <button className="btn big" onClick={onBuy}>{hero.cta}</button>
+                    <div className="actions">
+                        <button className="btn big" onClick={onBuy}>{hero.cta}</button>
+                        <button className="btn-play" onClick={onPlay}>{hero.videoCta}</button>
+                    </div>
+                    <p className="price-note"><strong>{prices.course} ₪</strong> · {hero.priceNote}</p>
                 </div>
                 <Slideshow images={hero.slides.map(id => `hero-${id}`)} />
+                <ul>
+                    {hero.questions.map(question => <li key={question}>{question}</li>)}
+                </ul>
             </div>
         </section>
     )
