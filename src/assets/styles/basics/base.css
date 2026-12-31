@@ -1,28 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
-/* no native scrollbars anywhere; the line at the top shows how far down you are */
+/* no native scrollbars anywhere; the line under the menu shows where you are */
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
 
-@supports (animation-timeline: scroll()) {
-    body::after {
-        content: '';
-        position: fixed;
-        inset-block-start: 0;
-        inset-inline: 0;
-        z-index: 6;
-        height: 3px;
-        background: var(--accent);
-        transform-origin: right;
-        scale: 0 1;
-        animation: scroll-progress linear forwards;
-        animation-timeline: scroll(root);
-    }
-}
-
-@keyframes scroll-progress {
-    to { scale: 1 1; }
-}
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--clr1); color: var(--clr1); overflow-x: clip; }
 h1, h2, h3, h4, p { margin: 0 0 .7em; }
