@@ -14,8 +14,25 @@ export function RootCmp() {
     useEffect(() => {
         // a shared link such as /#price should open on that section
         const section = document.getElementById(window.location.hash.slice(1))
-        if (section) section.scrollIntoView({ behavior: 'instant' })
-        else window.scrollTo(0, 0)
+        if (!section) {
+            window.scrollTo(0, 0)
+            return
+        }
+
+        // fonts arriving late change the page's height: hold the section in place
+        // until the visitor takes over
+        const observer = new ResizeObserver(() => section.scrollIntoView({ behavior: 'instant' }))
+        const onRelease = () => observer.disconnect()
+        const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+
+        observer.observe(document.body)
+        inputs.forEach(input => window.addEventListener(input, onRelease, { once: true, passive: true }))
+        const timeoutId = setTimeout(onRelease, 4000)
+        return () => {
+            onRelease()
+            clearTimeout(timeoutId)
+            inputs.forEach(input => window.removeEventListener(input, onRelease))
+        }
     }, [pathname])
 
     function onBuy() {
