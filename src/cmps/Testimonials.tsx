@@ -23,6 +23,8 @@ export function Testimonials({ onPlay }: { onPlay: (youtubeId: string) => void }
                             </button>
                         </li>
                     ))}
+                </Strip>
+                <Strip label="המלצות מהוואטסאפ">
                     {chats.map((name, idx) => (
                         <li key={name} className="chat">
                             <button onClick={() => setChatIdx(idx)} aria-label={`הגדלת המלצה ${idx + 1}`}>

@@ -16,7 +16,27 @@
     }
 
     & .hero-text { grid-area: text; }
-    & .slideshow { grid-area: photo; }
+    & .hero-photo { position: relative; grid-area: photo; }
+
+    /* fills the corner the photo's curve leaves open */
+    & .badge {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+
+        display: grid;
+        place-items: center;
+        width: 7.5rem;
+        aspect-ratio: 1.2;
+        padding: .5rem;
+        border-radius: var(--leaf);
+        background: var(--accent);
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        color: var(--clr1);
+    }
 
     & h1 {
         margin-block-end: .4em;
@@ -65,15 +85,15 @@
 
     & li {
         position: relative;
-        padding-inline-start: 1.6rem;
-        margin-block-end: .35rem;
+        padding-inline-start: 1.9rem;
+        margin-block-end: .4rem;
 
         &::before {
             content: '';
             position: absolute;
             inset-inline-start: 0;
-            inset-block-start: .5em;
-            width: .7rem;
+            inset-block-start: .35em;
+            width: 1rem;
             aspect-ratio: 1;
             border-radius: 0 50%;
             background: var(--accent);
@@ -85,5 +105,6 @@
     .hero.section {
         & .hero-grid { grid-template: 'text' 'photo' 'questions' / 1fr; }
         & .slideshow { aspect-ratio: 16 / 10; min-height: 0; border-radius: 6rem .75rem; }
+        & .badge { width: 6rem; font-size: .95rem; border-radius: 2rem .4rem; }
     }
 }

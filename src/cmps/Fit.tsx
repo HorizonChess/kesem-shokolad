@@ -12,7 +12,12 @@ export function Fit() {
             </Reveal>
             <Reveal>
                 <ul>
-                    {highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                    {highlights.map(highlight => (
+                        <li key={highlight}>
+                            <img src={`${import.meta.env.BASE_URL}img/fairy.svg`} alt="" />
+                            {highlight}
+                        </li>
+                    ))}
                 </ul>
             </Reveal>
         </section>

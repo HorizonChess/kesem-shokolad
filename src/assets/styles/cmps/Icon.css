@@ -1,0 +1,27 @@
+.icon {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    overflow: visible;
+
+    & .stop-pink { stop-color: var(--clr3); }
+    & .stop-gold { stop-color: var(--clr4); }
+    & path { stroke-width: 0; stroke-linecap: round; stroke-dasharray: 1; }
+
+    /* the egg is drawn as a line, the others as filled shapes */
+    & .line { fill: none; stroke-width: 40; stroke-dasharray: none; }
+}
+
+.reveal.shown .icon path { animation: draw 1.8s ease-in-out .2s backwards; }
+.reveal.shown .icon .line { animation-name: draw-line; }
+
+/* the outline first, then the color fills in and the outline melts away */
+@keyframes draw {
+    from { stroke-width: 8; stroke-dashoffset: 1; fill-opacity: 0; }
+    60% { stroke-width: 8; stroke-dashoffset: 0; fill-opacity: 0; }
+}
+
+@keyframes draw-line {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    99% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}

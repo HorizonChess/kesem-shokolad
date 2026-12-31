@@ -1,12 +1,20 @@
 .offer {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-    align-items: start;
-    gap: 2.5rem 3.5rem;
     background-image: radial-gradient(ellipse at 50% 120%, var(--clr5), transparent 70%);
 
+    & .deal {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+        gap: 1.5rem 2rem;
+        margin-block-end: 4rem;
+    }
+
     & .card {
-        padding: clamp(2.25rem, 4vw, 3.5rem) 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        padding: 2.25rem 1.25rem;
         border-radius: 4rem .6rem;
         background: var(--clr2);
         color: var(--clr1);
@@ -24,21 +32,43 @@
         & span { font-size: .3em; }
     }
 
-    & h3 { text-align: start; }
-
     & .bonus {
-        margin-block-start: 1.25rem;
-        padding-inline: 1.25rem;
+        padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem);
         border: 1px solid var(--clr4);
-        border-radius: 1.75rem .4rem;
+        border-radius: 4rem .6rem;
 
-        & .expander { border: none; }
-        & summary { color: var(--clr4); }
+        & .icon { margin: 0 auto .75rem; }
+        & h3 { margin-block-end: .3em; font-size: 1.5rem; color: var(--clr4); }
+        & p { margin-block-end: .5rem; }
+        & ul { text-align: start; }
 
         & li {
             margin-block-end: .5rem;
             padding-inline-start: 1rem;
             border-inline-start: 2px solid var(--clr4);
+            line-height: 1.45;
         }
     }
+}
+
+.bundle .strip {
+    --first: 78vw;
+    --last: 78vw;
+
+    & li {
+        width: max(16rem, (100% - 3rem) / 4);
+        padding-block-end: 1.25rem;
+        overflow: hidden;
+        border-radius: 3rem .6rem;
+        background: var(--clr2);
+        color: var(--clr1);
+    }
+
+    & img { height: auto; aspect-ratio: 4 / 3; }
+    & h3 { margin: 1.1rem 1.1rem .4rem; font-size: 1.3rem; }
+    & p { margin: 0 1.1rem; font-size: 1.05rem; line-height: 1.5; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+    .bundle .strip li { width: 78vw; }
 }

@@ -3,9 +3,19 @@
 .testimonials .strip {
     --ratio: 1;
     --first: 74vw;
-    --last: calc(74vw * .7);
+    --last: 74vw;
 
-    & .chat { --ratio: 7 / 10; }
+    & + .strip { margin-block-start: 2rem; }
+
+    &:has(.chat) {
+        --ratio: 7 / 10;
+        --first: 64vw;
+        --last: 64vw;
+        --strip-height: clamp(19rem, 46vh, 24rem);
+
+        & > ul { justify-content: safe center; gap: 1.5rem; }
+    }
+
     & .chat button { border-radius: var(--chat-corners); }
 }
 

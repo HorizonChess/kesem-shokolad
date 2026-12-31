@@ -1,20 +1,56 @@
 .fit {
-    & p { max-width: 44rem; margin: 0 auto 2rem; }
+    & p { max-width: 44rem; margin: 0 auto 2.25rem; }
 
     & ul {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
-        gap: .5rem 2.5rem;
-        max-width: 54rem;
-        margin-inline: auto;
-        text-align: start;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.1rem;
     }
 
     & li {
         display: flex;
-        gap: .75rem;
-        font-weight: 600;
+        flex-direction: column;
+        align-items: center;
+        gap: .7rem;
 
-        &::before { content: '✓'; color: var(--clr5); font-weight: 700; }
+        padding: 1.4rem .9rem 1.25rem;
+        border-radius: var(--leaf);
+        background: radial-gradient(ellipse at 50% 0, var(--clr1-light), var(--clr1) 80%);
+        box-shadow: var(--shadow);
+        color: var(--clr2);
+
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.35;
+        text-wrap: balance;
+    }
+
+    & img { width: 5.5rem; aspect-ratio: 108.83 / 67.76; }
+
+    @media (hover: hover) {
+        & img { transition: scale .5s var(--ease), rotate .5s var(--ease); }
+        & li:hover img { scale: 1.15; rotate: -4deg; }
+    }
+
+    /* the tiles arrive one after the other */
+    & .shown li { animation: tile-in .7s var(--ease) backwards; }
+    & li:nth-child(5n + 2) { animation-delay: .08s; }
+    & li:nth-child(5n + 3) { animation-delay: .16s; }
+    & li:nth-child(5n + 4) { animation-delay: .24s; }
+    & li:nth-child(5n) { animation-delay: .32s; }
+}
+
+@keyframes tile-in {
+    from { opacity: 0; translate: 0 1.5rem; }
+}
+
+@media (max-width: 1000px) {
+    .fit ul { grid-template-columns: 1fr 1fr; gap: .75rem; }
+}
+
+@media (max-width: 760px) {
+    .fit {
+        & li { gap: .4rem; padding: .85rem .6rem .8rem; border-radius: 2rem .35rem; font-size: 1rem; line-height: 1.25; }
+        & img { width: 4rem; }
     }
 }

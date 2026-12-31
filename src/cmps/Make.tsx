@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { make } from '../data/content'
 import { img } from '../data/img'
 import { Drip } from './Drip'
+import { Icon, type IconName } from './Icon'
 import { Lightbox } from './Lightbox'
 import { Reveal } from './Reveal'
 import { Strip } from './Strip'
@@ -16,8 +17,13 @@ export function Make() {
             <Drip />
             <Reveal>
                 <h2>{make.title}</h2>
-                <ul className="pills">
-                    {make.items.map(item => <li key={item}>{item}</li>)}
+                <ul className="treats">
+                    {make.items.map(({ icon, name }) => (
+                        <li key={name}>
+                            <Icon name={icon as IconName} />
+                            {name}
+                        </li>
+                    ))}
                 </ul>
             </Reveal>
             <Reveal>

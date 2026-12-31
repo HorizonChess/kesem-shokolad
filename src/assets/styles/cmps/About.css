@@ -1,26 +1,52 @@
 .about {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    grid-template-columns: 5fr 7fr;
     align-items: start;
-    gap: 2rem 3.5rem;
+    gap: 2rem 4rem;
 
-    & .about-text { text-align: start; }
-
-    & header {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        margin-block-end: 1rem;
+    & .portrait {
+        position: relative;
 
         & img {
-            flex-shrink: 0;
-            width: 5.5rem;
-            aspect-ratio: 1;
+            width: 100%;
+            aspect-ratio: 4 / 5;
             object-fit: cover;
             object-position: 50% 20%;
-            border-radius: 50%;
+            border-radius: 8rem 1rem;
+            box-shadow: var(--shadow);
         }
 
-        & h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+        /* across the bottom edge of the photo */
+        & .btn {
+            position: absolute;
+            inset-block-end: -1.4rem;
+            inset-inline-start: 50%;
+            translate: 50% 0;
+            white-space: nowrap;
+        }
+
+        & .play {
+            position: static;
+            width: 1.1rem;
+            height: 1.2rem;
+            margin: 0;
+            border-radius: 0;
+            background: var(--clr1);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            animation: none;
+
+            &::after { display: none; }
+        }
+    }
+
+    & .about-text { align-self: center; text-align: start; }
+}
+
+@media (max-width: 760px) {
+    .about {
+        grid-template-columns: 1fr;
+        gap: 3.25rem;
+
+        & .portrait img { aspect-ratio: 1; border-radius: 6rem .75rem; }
     }
 }

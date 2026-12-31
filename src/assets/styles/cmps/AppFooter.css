@@ -5,10 +5,15 @@
     & p { margin-block-end: .2em; }
 
     & a {
+        display: inline-flex;
+        align-items: center;
+        gap: .75rem;
         font-family: 'Frank Ruhl Libre', serif;
         font-size: 2rem;
         font-weight: 700;
         text-decoration: none;
         color: var(--clr4);
     }
+
+    & .icon { width: 1.5rem; height: 1.5rem; }
 }

@@ -6,8 +6,8 @@ import { SectionNav } from './SectionNav'
 
 export function AppHeader({ onBuy }: { onBuy: () => void }) {
     const activeId = useActiveSection()
-    const { isScrolled, isCtaGone } = useHeaderState()
-    const isBarShown = isCtaGone && activeId !== 'price'
+    const { isScrolled, isCtaGone, isOfferSeen } = useHeaderState()
+    const isBarShown = isCtaGone && !isOfferSeen
 
     return (
         <>

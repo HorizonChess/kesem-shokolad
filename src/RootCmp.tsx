@@ -14,7 +14,7 @@ export function RootCmp() {
     useEffect(() => {
         // a shared link such as /#price should open on that section
         const section = document.getElementById(window.location.hash.slice(1))
-        if (section) section.scrollIntoView()
+        if (section) section.scrollIntoView({ behavior: 'instant' })
         else window.scrollTo(0, 0)
     }, [pathname])
 

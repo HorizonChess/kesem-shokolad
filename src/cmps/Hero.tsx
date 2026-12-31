@@ -17,7 +17,10 @@ export function Hero({ onBuy, onPlay }: { onBuy: () => void, onPlay: () => void 
                     </div>
                     <p className="price-note"><strong>{prices.course} ₪</strong> · {hero.priceNote}</p>
                 </div>
-                <Slideshow images={hero.slides.map(id => `hero-${id}`)} />
+                <div className="hero-photo">
+                    <Slideshow images={hero.slides.map(id => `hero-${id}`)} />
+                    <span className="badge">{hero.badge}</span>
+                </div>
                 <ul>
                     {hero.questions.map(question => <li key={question}>{question}</li>)}
                 </ul>
