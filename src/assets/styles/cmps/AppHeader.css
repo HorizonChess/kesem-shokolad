@@ -11,8 +11,17 @@
     padding-inline: max(1rem, (100% - 70rem) / 2);
     color: var(--clr2);
 
-    /* no fade: the page would show through the menu until it ended */
-    &.solid { background: var(--clr1); }
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--clr1);
+        opacity: 0;
+        transition: opacity .6s;
+    }
+
+    &.solid::before { opacity: 1; }
 
     & .home {
         flex-shrink: 0;
@@ -35,6 +44,12 @@
 }
 
 .buy-bar { display: none; }
+
+/* The hero's own gradient, so the menu blends in at the top yet always hides what
+   scrolls behind it. Wide screens have the logo beside the links and don't need it. */
+@media (max-width: 1000px) {
+    .app-header { background: radial-gradient(ellipse 70.7% 80rem at 50% 0, var(--clr1-light), var(--clr1) 65%); }
+}
 
 @media (max-width: 760px) {
     .app-header {

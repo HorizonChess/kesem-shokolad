@@ -80,10 +80,13 @@
     }
 }
 
+/* the logo starts below the menu */
+@media (max-width: 1000px) {
+    .hero.section { padding-block-start: 4.25rem; }
+}
+
 @media (max-width: 760px) {
     .hero.section {
-        padding-block-start: 4.25rem;
-
         & .hero-grid { grid-template: 'text' 'photo' 'questions' / 1fr; }
         & .slideshow { aspect-ratio: 16 / 10; min-height: 0; border-radius: 6rem .75rem; }
     }
