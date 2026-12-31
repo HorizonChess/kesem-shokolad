@@ -3,8 +3,8 @@
     background: radial-gradient(ellipse at 50% 0, var(--clr1-light), var(--clr1) 65%);
 
     & .hero-logo {
-        width: clamp(13rem, min(24vw, 32vh), 19rem);
-        margin: 0 auto 1rem;
+        width: clamp(min(13rem, 46vh), min(24vw, 28vh), 19rem);
+        margin: 0 auto .5rem;
     }
 
     & .hero-grid {

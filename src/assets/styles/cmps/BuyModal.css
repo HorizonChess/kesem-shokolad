@@ -17,10 +17,19 @@
 
     & .content { padding: 2.5rem 1.75rem 1.75rem; }
 
+    /* stays in view while a short screen scrolls the popup */
     & .close {
-        position: absolute;
+        position: sticky;
         inset-block-start: .8rem;
-        inset-inline-end: 1.2rem;
+        z-index: 1;
+
+        display: block;
+        width: 2.5rem;
+        aspect-ratio: 1;
+        margin-block: -1.75rem -.75rem;
+        margin-inline: auto -.75rem;
+        border-radius: 50%;
+        background: var(--clr2);
         font-size: 1.3rem;
     }
 
@@ -33,5 +42,8 @@
         display: flex;
         flex-direction: column;
         gap: .75rem;
+
+        & .btn { flex-wrap: wrap; padding-inline: 1rem; }
+        & strong { white-space: nowrap; }
     }
 }
